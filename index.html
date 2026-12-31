@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>SouthPress360 | Newsroom</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -12,7 +11,7 @@
 <style>
 :root {
   --bg:#f4f6fa;
-  --panel:#ffffff;
+  --panel:#fff;
   --text:#182230;
   --muted:#718096;
   --border:#e7eaf0;
@@ -28,9 +27,7 @@ body.dark {
   --border:#374151;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -58,9 +55,7 @@ body {
   padding:5px 10px 30px;
 }
 
-.logo span {
-  color:#ff5260;
-}
+.logo span { color:#ff5260; }
 
 .menu-title {
   color:#8993a6;
@@ -112,6 +107,11 @@ button {
   font-weight:600;
 }
 
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
 .theme-btn {
   background:var(--bg);
   color:var(--text);
@@ -128,9 +128,7 @@ button {
   margin:auto;
 }
 
-.welcome {
-  margin-bottom:25px;
-}
+.welcome { margin-bottom:25px; }
 
 .welcome h1 {
   margin:0 0 8px;
@@ -174,9 +172,7 @@ button {
   margin-bottom:15px;
 }
 
-.section-heading h2 {
-  font-size:19px;
-}
+.section-heading h2 { font-size:19px; }
 
 .filters {
   display:flex;
@@ -207,9 +203,7 @@ select,input {
   padding:18px 0;
 }
 
-.story:last-child {
-  border-bottom:0;
-}
+.story:last-child { border-bottom:0; }
 
 .story h3 {
   margin:0 0 8px;
@@ -269,14 +263,65 @@ body.dark .status {
   color:#ffdf9a;
 }
 
-@media(max-width:900px) {
-  .stats {
-    grid-template-columns:repeat(2,1fr);
-  }
+/* Login screen */
+#loginScreen {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:var(--bg);
+}
 
-  .sidebar {
-    width:190px;
-  }
+.login-card {
+  width:100%;
+  max-width:420px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:30px;
+  box-shadow:0 12px 35px rgba(0,0,0,.08);
+}
+
+.login-card h1 {
+  margin:0 0 8px;
+  font-size:24px;
+}
+
+.login-card p {
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.login-card label {
+  display:block;
+  margin:16px 0 7px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.login-card input { width:100%; }
+
+.login-card button {
+  width:100%;
+  margin-top:18px;
+}
+
+#loginMessage {
+  min-height:20px;
+  font-size:13px;
+  color:#dc3545;
+}
+
+.user-info {
+  color:var(--muted);
+  font-size:12px;
+  margin-right:10px;
+}
+
+@media(max-width:900px) {
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .sidebar { width:190px; }
 }
 
 @media(max-width:600px) {
@@ -296,351 +341,574 @@ body.dark .status {
     padding:13px 2px;
   }
 
-  .menu-title {
-    display:none;
-  }
-
-  .content {
-    padding:18px;
-  }
-
-  .topbar {
-    padding:15px;
-  }
-
-  .topbar h2 {
-    font-size:15px;
-  }
-
-  .stats {
-    gap:9px;
-  }
-
-  .card {
-    padding:13px;
-  }
-
-  .stat-number {
-    font-size:23px;
-  }
-
-  .story {
-    align-items:flex-start;
-  }
+  .menu-title { display:none; }
+  .content { padding:18px; }
+  .topbar { padding:15px; }
+  .topbar h2 { font-size:15px; }
+  .stats { gap:9px; }
+  .card { padding:13px; }
+  .stat-number { font-size:23px; }
+  .story { align-items:flex-start; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="layout">
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <form class="login-card" id="loginForm">
 
-<aside class="sidebar">
+    <div class="logo" style="padding:0 0 18px;color:var(--text)">
+      SOUTH<span>PRESS</span>360
+    </div>
 
-<div class="logo">SOUTH<span>PRESS</span>360</div>
+    <h1>Newsroom Login</h1>
+    <p>Sign in with your authorized SouthPress360 newsroom account.</p>
 
-<div class="menu-title">Newsroom</div>
+    <label for="loginEmail">Email address</label>
+    <input
+      id="loginEmail"
+      type="email"
+      autocomplete="username"
+      required
+      placeholder="you@example.com"
+    >
 
-<a class="nav active" href="#">▦ &nbsp; Dashboard</a>
-<a class="nav" href="#news">▤ &nbsp; News Feed</a>
-<a class="nav" href="#">◉ &nbsp; Breaking News</a>
-<a class="nav" href="#">✎ &nbsp; Articles</a>
+    <label for="loginPassword">Password</label>
+    <input
+      id="loginPassword"
+      type="password"
+      autocomplete="current-password"
+      required
+      placeholder="Enter your password"
+    >
 
-<div class="menu-title">Editorial</div>
+    <button class="primary" id="loginButton" type="submit">
+      Sign in
+    </button>
 
-<a class="nav" href="#">✓ &nbsp; Review & Verify</a>
-<a class="nav" href="#">✍ &nbsp; AI Article Writer</a>
-<a class="nav" href="#">⌕ &nbsp; SEO Manager</a>
+    <p id="loginMessage" role="alert"></p>
 
-<div class="menu-title">Publishing</div>
-
-<a class="nav" href="#">▣ &nbsp; WordPress</a>
-<a class="nav" href="#">↗ &nbsp; Social Media</a>
-
-<div class="menu-title">Settings</div>
-
-<a class="nav" href="#">⚙ &nbsp; Settings</a>
-
-</aside>
-
-<main class="main">
-
-<header class="topbar">
-
-<h2>Newsroom Dashboard</h2>
-
-<div>
-<button class="theme-btn" onclick="toggleTheme()">◐ Theme</button>
-<button class="primary">Admin</button>
+  </form>
 </div>
 
-</header>
+<!-- NEWSROOM DASHBOARD -->
+<div class="layout" id="appLayout" style="display:none">
 
-<div class="content">
+  <aside class="sidebar">
 
-<div class="welcome">
-<h1>SouthPress360 Newsroom</h1>
-<p>Your central editorial workspace.</p>
-</div>
+    <div class="logo">SOUTH<span>PRESS</span>360</div>
 
-<div class="stats">
+    <div class="menu-title">Newsroom</div>
 
-<div class="card">
-<div class="stat-label">Collected Stories</div>
-<div class="stat-number" id="totalStories">—</div>
-</div>
+    <a class="nav active" href="#">▦ &nbsp; Dashboard</a>
+    <a class="nav" href="#news">▤ &nbsp; News Feed</a>
+    <a class="nav" href="#">◉ &nbsp; Breaking News</a>
+    <a class="nav" href="#">✎ &nbsp; Articles</a>
 
-<div class="card">
-<div class="stat-label">Pending Verification</div>
-<div class="stat-number" id="pendingStories">—</div>
-</div>
+    <div class="menu-title">Editorial</div>
 
-<div class="card">
-<div class="stat-label">Verified Stories</div>
-<div class="stat-number" id="verifiedStories">—</div>
-</div>
+    <a class="nav" href="#">✓ &nbsp; Review & Verify</a>
+    <a class="nav" href="#">✍ &nbsp; AI Article Writer</a>
+    <a class="nav" href="#">⌕ &nbsp; SEO Manager</a>
 
-<div class="card">
-<div class="stat-label">Active News Sources</div>
-<div class="stat-number" id="activeSources">—</div>
-</div>
+    <div class="menu-title">Publishing</div>
 
-</div>
+    <a class="nav" href="#">▣ &nbsp; WordPress</a>
+    <a class="nav" href="#">↗ &nbsp; Social Media</a>
 
-<div class="card" id="news">
+    <div class="menu-title">Settings</div>
 
-<div class="section-heading">
-<h2>Latest News Feed</h2>
-<button class="theme-btn" onclick="loadNews()">↻ Refresh</button>
-</div>
+    <a class="nav" href="#">⚙ &nbsp; Settings</a>
 
-<div class="filters">
+  </aside>
 
-<input
-class="search"
-id="search"
-type="text"
-placeholder="Search news stories..."
-oninput="filterStories()"
->
+  <main class="main">
 
-<select id="region" onchange="filterStories()">
-<option value="">All Regions</option>
-<option value="Tamil Nadu">Tamil Nadu</option>
-<option value="Kerala">Kerala</option>
-<option value="Karnataka">Karnataka</option>
-<option value="Andhra Pradesh">Andhra Pradesh</option>
-<option value="Telangana">Telangana</option>
-<option value="National">National</option>
-</select>
+    <header class="topbar">
 
-<select id="verification" onchange="filterStories()">
-<option value="">All Statuses</option>
-<option value="pending">Pending</option>
-<option value="verified">Verified</option>
-<option value="rejected">Rejected</option>
-</select>
+      <h2>Newsroom Dashboard</h2>
 
-</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="user-info" id="userInfo"></span>
 
-<div id="storyList">
-<p class="loading">Connecting to Supabase...</p>
-</div>
+        <button class="theme-btn" onclick="toggleTheme()">
+          ◐ Theme
+        </button>
 
-</div>
+        <button class="primary" id="logoutButton" type="button">
+          Sign out
+        </button>
+      </div>
 
-</div>
-</main>
+    </header>
+
+    <div class="content">
+
+      <div class="welcome">
+        <h1>SouthPress360 Newsroom</h1>
+        <p>Your central editorial workspace.</p>
+      </div>
+
+      <div class="stats">
+
+        <div class="card">
+          <div class="stat-label">Collected Stories</div>
+          <div class="stat-number" id="totalStories">—</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-label">Pending Verification</div>
+          <div class="stat-number" id="pendingStories">—</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-label">Verified Stories</div>
+          <div class="stat-number" id="verifiedStories">—</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-label">Active News Sources</div>
+          <div class="stat-number" id="activeSources">—</div>
+        </div>
+
+      </div>
+
+      <div class="card" id="news">
+
+        <div class="section-heading">
+          <h2>Latest News Feed</h2>
+
+          <button class="theme-btn" onclick="loadNews()">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <div class="filters">
+
+          <input
+            class="search"
+            id="search"
+            type="text"
+            placeholder="Search news stories..."
+            oninput="filterStories()"
+          >
+
+          <select id="region" onchange="filterStories()">
+            <option value="">All Regions</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Telangana">Telangana</option>
+            <option value="National">National</option>
+          </select>
+
+          <select id="verification" onchange="filterStories()">
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="verified">Verified</option>
+            <option value="rejected">Rejected</option>
+          </select>
+
+        </div>
+
+        <div id="storyList">
+          <p class="loading">Connecting to Supabase...</p>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
 </div>
 
 <script>
 
+/* THEME */
+
 function toggleTheme() {
+  document.body.classList.toggle("dark");
 
-document.body.classList.toggle("dark");
-
-localStorage.setItem(
-"southpress-theme",
-document.body.classList.contains("dark") ? "dark" : "light"
-);
-
+  localStorage.setItem(
+    "southpress-theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
 }
 
-if(localStorage.getItem("southpress-theme") === "dark") {
-document.body.classList.add("dark");
+if (localStorage.getItem("southpress-theme") === "dark") {
+  document.body.classList.add("dark");
 }
+
+
+/* GLOBAL VARIABLES */
 
 let allStories = [];
+let currentSession = null;
+
+
+/* HTML SECURITY */
 
 function escapeHTML(value) {
-
-return String(value ?? "").replace(/[&<>"']/g, char => ({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-})[char]);
-
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
+
 
 function safeURL(value) {
+  try {
+    const url = new URL(value);
 
-try {
+    return ["http:","https:"].includes(url.protocol)
+      ? url.href
+      : "#";
 
-const url = new URL(value);
-
-return ["http:","https:"].includes(url.protocol)
-? url.href
-: "#";
-
-} catch {
-
-return "#";
-
+  } catch {
+    return "#";
+  }
 }
 
-}
+
+/* LOAD NEWS */
 
 async function loadNews() {
 
-const storyList = document.getElementById("storyList");
+  const storyList = document.getElementById("storyList");
 
-storyList.innerHTML =
-'<p class="loading">Loading collected news...</p>';
+  storyList.innerHTML =
+    '<p class="loading">Loading collected news...</p>';
 
-try {
+  try {
 
-if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_KEY) {
-throw new Error("Supabase configuration is missing. Check config.js.");
+    if (
+      !window.supabase ||
+      !window.SUPABASE_URL ||
+      !window.SUPABASE_KEY ||
+      !window.supabaseClient
+    ) {
+      throw new Error("Supabase configuration is missing. Check config.js.");
+    }
+
+    const { data: stories, error } = await window.supabaseClient
+      .from("monitored_stories")
+      .select("*")
+      .order("published_at", { ascending:false })
+      .limit(200);
+
+    if (error) throw error;
+
+    allStories = stories || [];
+
+    document.getElementById("totalStories").textContent =
+      allStories.length;
+
+    document.getElementById("pendingStories").textContent =
+      allStories.filter(s => s.verification_status === "pending").length;
+
+    document.getElementById("verifiedStories").textContent =
+      allStories.filter(s => s.verification_status === "verified").length;
+
+    const { count, error: sourceError } = await window.supabaseClient
+      .from("news_sources")
+      .select("*", { count:"exact", head:true })
+      .eq("is_active", true);
+
+    if (sourceError) throw sourceError;
+
+    document.getElementById("activeSources").textContent =
+      count ?? 0;
+
+    filterStories();
+
+  } catch(error) {
+
+    console.error("Newsroom error:", error);
+
+    storyList.innerHTML =
+      '<p class="error">Unable to load news: ' +
+      escapeHTML(error.message) +
+      '</p>';
+
+  }
 }
 
-const {data: stories, error} = await window.supabaseClient
-  .from("monitored_stories")
-  .select("*")
-  .order("published_at", {ascending:false})
-  .limit(200);
 
-if(error) throw error;
-
-allStories = stories || [];
-
-document.getElementById("totalStories").textContent =
-allStories.length;
-
-document.getElementById("pendingStories").textContent =
-allStories.filter(s => s.verification_status === "pending").length;
-
-document.getElementById("verifiedStories").textContent =
-allStories.filter(s => s.verification_status === "verified").length;
-
-const {count, error: sourceError} = await window.supabaseClient
-  .from("news_sources")
-  .select("*", {count:"exact", head:true})
-  .eq("is_active", true);
-
-if(sourceError) throw sourceError;
-
-document.getElementById("activeSources").textContent = count ?? 0;
-
-filterStories();
-
-} catch(error) {
-
-console.error("Newsroom error:", error);
-
-storyList.innerHTML =
-'<p class="error">Unable to load news: ' +
-escapeHTML(error.message) +
-'</p>';
-
-}
-
-}
+/* SEARCH AND FILTER */
 
 function filterStories() {
 
-const search = document.getElementById("search").value.toLowerCase();
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase();
 
-const region = document.getElementById("region").value;
+  const region = document.getElementById("region").value;
 
-const verification = document.getElementById("verification").value;
+  const verification =
+    document.getElementById("verification").value;
 
-const filtered = allStories.filter(story => {
+  const filtered = allStories.filter(story => {
 
-const matchesSearch =
-(story.title || "").toLowerCase().includes(search);
+    const matchesSearch =
+      (story.title || "").toLowerCase().includes(search);
 
-const matchesRegion =
-!region || story.region === region;
+    const matchesRegion =
+      !region || story.region === region;
 
-const matchesVerification =
-!verification || story.verification_status === verification;
+    const matchesVerification =
+      !verification ||
+      story.verification_status === verification;
 
-return matchesSearch && matchesRegion && matchesVerification;
+    return matchesSearch && matchesRegion && matchesVerification;
 
-});
+  });
 
-const storyList = document.getElementById("storyList");
+  const storyList = document.getElementById("storyList");
 
-if(filtered.length === 0) {
+  if (filtered.length === 0) {
 
-storyList.innerHTML =
-'<p class="loading">No matching news stories found.</p>';
+    storyList.innerHTML =
+      '<p class="loading">No matching news stories found.</p>';
 
-return;
+    return;
+  }
+
+  storyList.innerHTML = filtered.map(story => {
+
+    const date = story.published_at
+      ? new Date(story.published_at).toLocaleString()
+      : "Date unavailable";
+
+    const url = safeURL(story.source_url);
+
+    return `
+      <div class="story">
+
+        <div>
+
+          <span class="badge">
+            ${escapeHTML(story.region || "National")}
+          </span>
+
+          <h3>${escapeHTML(story.title || "Untitled story")}</h3>
+
+          <p>${escapeHTML(story.summary || "")}</p>
+
+          <p>${escapeHTML(date)}</p>
+
+          <a href="${escapeHTML(url)}"
+             target="_blank"
+             rel="noopener noreferrer">
+            Read Original Source ↗
+          </a>
+
+        </div>
+
+        <span class="status">
+          ${escapeHTML(story.verification_status || "pending")}
+        </span>
+
+      </div>
+    `;
+
+  }).join("");
 
 }
 
-storyList.innerHTML = filtered.map(story => {
 
-const date = story.published_at
-? new Date(story.published_at).toLocaleString()
-: "Date unavailable";
+/* LOGIN SCREEN */
 
-const url = safeURL(story.source_url);
+function showLogin(message = "") {
 
-return `
+  document.getElementById("appLayout").style.display = "none";
 
-<div class="story">
+  document.getElementById("loginScreen").style.display = "flex";
 
-<div>
-
-<span class="badge">
-${escapeHTML(story.region || "National")}
-</span>
-
-<h3>${escapeHTML(story.title || "Untitled story")}</h3>
-
-<p>
-${escapeHTML(story.summary || "")}
-</p>
-
-<p>${escapeHTML(date)}</p>
-
-<a href="${escapeHTML(url)}"
-target="_blank"
-rel="noopener noreferrer">
-Read Original Source ↗
-</a>
-
-</div>
-
-<span class="status">
-${escapeHTML(story.verification_status || "pending")}
-</span>
-
-</div>
-
-`;
-
-}).join("");
+  document.getElementById("loginMessage").textContent = message;
 
 }
 
-loadNews();
 
-setInterval(loadNews, 60000);
+/* CHECK USER ROLE AND OPEN DASHBOARD */
+
+async function openNewsroom(session) {
+
+  if (!session?.user) {
+    showLogin();
+    return;
+  }
+
+  const { data: profile, error } = await window.supabaseClient
+    .from("profiles")
+    .select("full_name, role")
+    .eq("id", session.user.id)
+    .single();
+
+  if (
+    error ||
+    !profile ||
+    !["admin", "editor", "reporter"].includes(profile.role)
+  ) {
+
+    await window.supabaseClient.auth.signOut();
+
+    showLogin(
+      "Your account does not have newsroom access. Contact the administrator."
+    );
+
+    return;
+  }
+
+  currentSession = session;
+
+  document.getElementById("loginScreen").style.display = "none";
+
+  document.getElementById("appLayout").style.display = "flex";
+
+  document.getElementById("userInfo").textContent =
+    (profile.full_name || session.user.email) +
+    " · " +
+    profile.role;
+
+  await loadNews();
+
+}
+
+
+/* SIGN IN */
+
+document.getElementById("loginForm").addEventListener(
+  "submit",
+  async (event) => {
+
+    event.preventDefault();
+
+    const button = document.getElementById("loginButton");
+
+    const message = document.getElementById("loginMessage");
+
+    button.disabled = true;
+    button.textContent = "Signing in...";
+
+    message.textContent = "";
+
+    try {
+
+      const email =
+        document.getElementById("loginEmail").value.trim();
+
+      const password =
+        document.getElementById("loginPassword").value;
+
+      const { data, error } =
+        await window.supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (error) throw error;
+
+      await openNewsroom(data.session);
+
+    } catch(error) {
+
+      message.textContent =
+        error.message || "Unable to sign in.";
+
+    } finally {
+
+      button.disabled = false;
+      button.textContent = "Sign in";
+
+    }
+
+  }
+);
+
+
+/* SIGN OUT */
+
+document.getElementById("logoutButton").addEventListener(
+  "click",
+  async () => {
+
+    await window.supabaseClient.auth.signOut();
+
+    currentSession = null;
+
+    showLogin("You have signed out.");
+
+  }
+);
+
+
+/* INITIALIZE NEWSROOM */
+
+async function initializeNewsroom() {
+
+  if (!window.supabaseClient) {
+
+    showLogin("Supabase configuration is missing. Check config.js.");
+
+    return;
+  }
+
+  const { data, error } =
+    await window.supabaseClient.auth.getSession();
+
+  if (error) {
+
+    showLogin("Unable to check your session. Please sign in again.");
+
+    return;
+  }
+
+  if (data.session) {
+
+    await openNewsroom(data.session);
+
+  } else {
+
+    showLogin();
+
+  }
+
+  window.supabaseClient.auth.onAuthStateChange(
+    (event, session) => {
+
+      if (event === "SIGNED_OUT" || !session) {
+
+        currentSession = null;
+
+        showLogin();
+
+      }
+
+    }
+  );
+
+}
+
+
+/* START APPLICATION */
+
+initializeNewsroom();
+
+
+/* AUTOMATIC NEWS REFRESH */
+
+setInterval(() => {
+
+  if (currentSession) {
+    loadNews();
+  }
+
+}, 60000);
 
 </script>
 
