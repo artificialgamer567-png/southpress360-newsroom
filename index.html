@@ -469,6 +469,12 @@ body.dark .article-status{background:#463a20;color:#ffdf9a}
 .article-modal label{display:block;font-size:12px;font-weight:700;margin:10px 0 6px}
 .article-modal input,.article-modal textarea,.article-modal select{width:100%}
 .article-modal textarea{min-height:260px;resize:vertical;line-height:1.6}
+.article-reading-preview{display:none;margin-top:8px;padding:24px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+.article-reading-preview h2{font-size:22px;line-height:1.35;margin:28px 0 12px}
+.article-reading-preview h3{font-size:18px;margin:22px 0 10px}
+.article-reading-preview p{margin:0 0 17px}
+.article-reading-preview ul,.article-reading-preview ol{padding-left:25px;margin:12px 0 18px}
+.article-reading-preview blockquote{border-left:4px solid var(--accent);margin:18px 0;padding:8px 16px;color:var(--muted)}
 .article-modal-footer{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
 @media(max-width:600px){.article-modal-grid{grid-template-columns:1fr}.article-modal{padding:15px}}
 
@@ -856,8 +862,14 @@ body.dark .article-status{background:#463a20;color:#ffdf9a}
           <div><label for="editArticleMetaTitle">SEO title</label><input id="editArticleMetaTitle" type="text"></div>
           <div><label for="editArticleMetaDescription">Meta description</label><input id="editArticleMetaDescription" type="text"></div>
         </div>
-        <label for="editArticleContent">Article content (HTML or text)</label>
-        <textarea id="editArticleContent"></textarea>
+        <div id="articleReadingSection">
+          <label>Article content</label>
+          <article id="articleReadingPreview" class="article-reading-preview"></article>
+        </div>
+        <div id="articleEditingSection" style="display:none">
+          <label for="editArticleContent">Article content (HTML or text)</label>
+          <textarea id="editArticleContent"></textarea>
+        </div>
         <p id="articleModalMessage" class="ai-message" aria-live="polite"></p>
         <div class="article-modal-footer" id="articleModalFooter">
           <button class="secondary-btn" type="button" onclick="closeArticleModal()">Cancel</button>
@@ -1630,10 +1642,14 @@ function openArticleModal(articleId, editable) {
   document.getElementById("editArticleMetaDescription").value = article.meta_description || "";
   document.getElementById("editArticleContent").value = article.content || "";
 
-  const fields = ["editArticleTitle","editArticleSlug","editArticleLanguage","editArticleCategory","editArticleMetaTitle","editArticleMetaDescription","editArticleContent"];
+  const fields = ["editArticleTitle","editArticleSlug","editArticleLanguage","editArticleCategory","editArticleMetaTitle","editArticleMetaDescription"];
   fields.forEach(id => { document.getElementById(id).disabled = !editable; });
 
-  document.getElementById("articleModalHeading").textContent = editable ? "Edit Article" : "View Article";
+  const preview = document.getElementById("articleReadingPreview");
+  preview.innerHTML = sanitizeArticleHTML(article.content || "<p>No article content available.</p>");
+  document.getElementById("articleReadingSection").style.display = editable ? "none" : "block";
+  document.getElementById("articleEditingSection").style.display = editable ? "block" : "none";
+  document.getElementById("articleModalHeading").textContent = editable ? "Edit Article" : "Read Article";
   document.getElementById("articleModalFooter").style.display = editable ? "flex" : "none";
   document.getElementById("articleModalMessage").textContent = "";
   document.getElementById("articleModalBackdrop").style.display = "flex";
