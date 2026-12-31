@@ -27,7 +27,9 @@ body.dark {
   --border:#374151;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing:border-box;
+}
 
 body {
   margin:0;
@@ -55,7 +57,9 @@ body {
   padding:5px 10px 30px;
 }
 
-.logo span { color:#ff5260; }
+.logo span {
+  color:#ff5260;
+}
 
 .menu-title {
   color:#8993a6;
@@ -129,7 +133,9 @@ button:disabled {
   margin:auto;
 }
 
-.welcome { margin-bottom:25px; }
+.welcome {
+  margin-bottom:25px;
+}
 
 .welcome h1 {
   margin:0 0 8px;
@@ -173,7 +179,9 @@ button:disabled {
   margin-bottom:15px;
 }
 
-.section-heading h2 { font-size:19px; }
+.section-heading h2 {
+  font-size:19px;
+}
 
 .filters {
   display:flex;
@@ -207,7 +215,9 @@ textarea {
   padding:18px 0;
 }
 
-.story:last-child { border-bottom:0; }
+.story:last-child {
+  border-bottom:0;
+}
 
 .story h3 {
   margin:0 0 8px;
@@ -337,7 +347,9 @@ body.dark .status {
   font-weight:600;
 }
 
-.login-card input { width:100%; }
+.login-card input {
+  width:100%;
+}
 
 .login-card button {
   width:100%;
@@ -376,9 +388,13 @@ body.dark .status {
   font-weight:600;
 }
 
-.ai-field select { width:100%; }
+.ai-field select {
+  width:100%;
+}
 
-.ai-full { grid-column:1 / -1; }
+.ai-full {
+  grid-column:1 / -1;
+}
 
 .ai-help {
   color:var(--muted);
@@ -394,7 +410,9 @@ body.dark .status {
   background:var(--bg);
 }
 
-.ai-result h3 { margin-top:0; }
+.ai-result h3 {
+  margin-top:0;
+}
 
 .ai-result-content {
   line-height:1.8;
@@ -422,153 +440,46 @@ body.dark .status {
   line-height:1.6;
 }
 
-.ai-success { color:#16834a; }
-.ai-error { color:#dc3545; }
+.ai-success {
+  color:#16834a;
+}
+
+.ai-error {
+  color:#dc3545;
+}
+
 
 /* Articles library */
-
-.article-toolbar {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:16px 0;
-}
-
-.article-toolbar input,
-.article-toolbar select {
-  min-width:160px;
-}
-
-.article-table-wrap { overflow-x:auto; }
-
-.article-table {
-  width:100%;
-  border-collapse:collapse;
-  min-width:760px;
-}
-
-.article-table th,
-.article-table td {
-  padding:13px 12px;
-  text-align:left;
-  border-bottom:1px solid var(--border);
-  font-size:13px;
-  vertical-align:top;
-}
-
-.article-table th {
-  color:var(--muted);
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-}
-
-.article-title-cell {
-  font-weight:700;
-  max-width:360px;
-}
-
-.article-actions {
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-}
-
-.article-actions button {
-  padding:7px 10px;
-  font-size:12px;
-}
-
-.secondary-btn {
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border);
-}
-
-.article-status {
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  background:#fff5dc;
-  color:#986500;
-  font-size:11px;
-}
-
-body.dark .article-status {
-  background:#463a20;
-  color:#ffdf9a;
-}
-
-.article-modal-backdrop {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.55);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  z-index:1000;
-}
-
-.article-modal {
-  width:min(850px,100%);
-  max-height:90vh;
-  overflow:auto;
-  background:var(--panel);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:22px;
-}
-
-.article-modal-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:16px;
-}
-
-.article-modal-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-}
-
-.article-modal label {
-  display:block;
-  font-size:12px;
-  font-weight:700;
-  margin:10px 0 6px;
-}
-
-.article-modal input,
-.article-modal textarea,
-.article-modal select {
-  width:100%;
-}
-
-.article-modal textarea {
-  min-height:260px;
-  resize:vertical;
-  line-height:1.6;
-}
-
-.article-modal-footer {
-  display:flex;
-  justify-content:flex-end;
-  gap:9px;
-  margin-top:16px;
-}
-
-@media(max-width:600px) {
-  .article-modal-grid { grid-template-columns:1fr; }
-  .article-modal { padding:15px; }
-}
+.article-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.article-toolbar input,.article-toolbar select{min-width:160px}
+.article-table-wrap{overflow-x:auto}
+.article-table{width:100%;border-collapse:collapse;min-width:760px}
+.article-table th,.article-table td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top}
+.article-table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.article-title-cell{font-weight:700;max-width:360px}
+.article-actions{display:flex;gap:7px;flex-wrap:wrap}
+.article-actions button{padding:7px 10px;font-size:12px}
+.secondary-btn{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.article-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff5dc;color:#986500;font-size:11px}
+body.dark .article-status{background:#463a20;color:#ffdf9a}
+.article-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}
+.article-modal{width:min(850px,100%);max-height:90vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:22px}
+.article-modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.article-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.article-modal label{display:block;font-size:12px;font-weight:700;margin:10px 0 6px}
+.article-modal input,.article-modal textarea,.article-modal select{width:100%}
+.article-modal textarea{min-height:260px;resize:vertical;line-height:1.6}
+.article-modal-footer{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
+@media(max-width:600px){.article-modal-grid{grid-template-columns:1fr}.article-modal{padding:15px}}
 
 @media(max-width:900px) {
-  .stats { grid-template-columns:repeat(2,1fr); }
-  .sidebar { width:190px; }
+  .stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .sidebar {
+    width:190px;
+  }
 }
 
 @media(max-width:600px) {
@@ -588,16 +499,1482 @@ body.dark .article-status {
     padding:13px 2px;
   }
 
-  .menu-title { display:none; }
-  .content { padding:18px; }
-  .topbar { padding:15px; }
-  .topbar h2 { font-size:15px; }
-  .stats { gap:9px; }
-  .card { padding:13px; }
-  .stat-number { font-size:23px; }
-  .story { align-items:flex-start; }
-  .ai-form { grid-template-columns:1fr; }
-  .ai-full { grid-column:auto; }
+  .menu-title {
+    display:none;
+  }
+
+  .content {
+    padding:18px;
+  }
+
+  .topbar {
+    padding:15px;
+  }
+
+  .topbar h2 {
+    font-size:15px;
+  }
+
+  .stats {
+    gap:9px;
+  }
+
+  .card {
+    padding:13px;
+  }
+
+  .stat-number {
+    font-size:23px;
+  }
+
+  .story {
+    align-items:flex-start;
+  }
+
+  .ai-form {
+    grid-template-columns:1fr;
+  }
+
+  .ai-full {
+    grid-column:auto;
+  }
 }
 </style>
 </head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+
+<div id="loginScreen">
+
+  <form class="login-card" id="loginForm">
+
+    <div class="logo" style="padding:0 0 18px;color:var(--text)">
+      SOUTH<span>PRESS</span>360
+    </div>
+
+    <h1>Newsroom Login</h1>
+
+    <p>
+      Sign in with your authorized SouthPress360 newsroom account.
+    </p>
+
+    <label for="loginEmail">Email address</label>
+
+    <input
+      id="loginEmail"
+      type="email"
+      autocomplete="username"
+      required
+      placeholder="you@example.com"
+    >
+
+    <label for="loginPassword">Password</label>
+
+    <input
+      id="loginPassword"
+      type="password"
+      autocomplete="current-password"
+      required
+      placeholder="Enter your password"
+    >
+
+    <button class="primary" id="loginButton" type="submit">
+      Sign in
+    </button>
+
+    <p id="loginMessage" role="alert"></p>
+
+  </form>
+
+</div>
+
+
+<!-- NEWSROOM DASHBOARD -->
+
+<div class="layout" id="appLayout" style="display:none">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      SOUTH<span>PRESS</span>360
+    </div>
+
+    <div class="menu-title">Newsroom</div>
+
+    <a class="nav active" href="#dashboard">▦ &nbsp; Dashboard</a>
+
+    <a class="nav" href="#news">▤ &nbsp; News Feed</a>
+
+    <a class="nav" href="#">◉ &nbsp; Breaking News</a>
+
+    <a class="nav" href="#articles" data-section="articles">✎ &nbsp; Articles</a>
+
+    <div class="menu-title">Editorial</div>
+
+    <a class="nav" href="#news">✓ &nbsp; Review & Verify</a>
+
+    <a class="nav" href="#ai-writer">✍ &nbsp; AI Article Writer</a>
+
+    <a class="nav" href="#">⌕ &nbsp; SEO Manager</a>
+
+    <div class="menu-title">Publishing</div>
+
+    <a class="nav" href="#">▣ &nbsp; WordPress</a>
+
+    <a class="nav" href="#">↗ &nbsp; Social Media</a>
+
+    <div class="menu-title">Settings</div>
+
+    <a class="nav" href="#">⚙ &nbsp; Settings</a>
+
+  </aside>
+
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <h2>Newsroom Dashboard</h2>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+
+        <span class="user-info" id="userInfo"></span>
+
+        <button class="theme-btn" onclick="toggleTheme()">
+          ◐ Theme
+        </button>
+
+        <button class="primary" id="logoutButton" type="button">
+          Sign out
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <div class="content">
+
+      <div class="welcome" id="dashboard">
+
+        <h1>SouthPress360 Newsroom</h1>
+
+        <p>Your central editorial workspace.</p>
+
+      </div>
+
+
+      <!-- DASHBOARD STATISTICS -->
+
+      <div class="stats">
+
+        <div class="card">
+          <div class="stat-label">Collected Stories</div>
+          <div class="stat-number" id="totalStories">—</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-label">Pending Verification</div>
+          <div class="stat-number" id="pendingStories">—</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-label">Verified Stories</div>
+          <div class="stat-number" id="verifiedStories">—</div>
+        </div>
+
+        <div class="card">
+          <div class="stat-label">Active News Sources</div>
+          <div class="stat-number" id="activeSources">—</div>
+        </div>
+
+      </div>
+
+
+      <!-- NEWS FEED -->
+
+      <div class="card" id="news">
+
+        <div class="section-heading">
+
+          <h2>Latest News Feed</h2>
+
+          <button class="theme-btn" onclick="loadNews()">
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <!-- SEARCH AND FILTERS -->
+
+        <div class="filters">
+
+          <input
+            class="search"
+            id="search"
+            type="text"
+            placeholder="Search news stories..."
+            oninput="filterStories()"
+          >
+
+          <select id="region" onchange="filterStories()">
+
+            <option value="">All Regions</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Telangana">Telangana</option>
+            <option value="National">National</option>
+
+          </select>
+
+          <select id="verification" onchange="filterStories()">
+
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="verified">Verified</option>
+            <option value="rejected">Rejected</option>
+
+          </select>
+
+        </div>
+
+        <div id="storyList">
+
+          <p class="loading">
+            Connecting to Supabase...
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- AI ARTICLE WRITER -->
+
+      <div class="card" id="ai-writer" style="margin-top:25px">
+
+        <div class="section-heading">
+          <h2>AI Article Writer</h2>
+        </div>
+
+        <p class="ai-help">
+          Generate original English or Tamil news articles from
+          verified newsroom stories. Generated articles are saved
+          as drafts for editorial review.
+        </p>
+
+        <div class="ai-form">
+
+          <div class="ai-field ai-full">
+
+            <label for="aiStorySelect">Select verified news story</label>
+
+            <select id="aiStorySelect">
+              <option value="">Loading verified stories...</option>
+            </select>
+
+          </div>
+
+          <div class="ai-field">
+
+            <label for="aiLanguage">Article language</label>
+
+            <select id="aiLanguage">
+              <option value="English">English</option>
+              <option value="Tamil">Tamil</option>
+            </select>
+
+          </div>
+
+          <div class="ai-field">
+
+            <label>Article length</label>
+
+            <input value="500–700 words" readonly>
+
+          </div>
+
+          <div class="ai-field ai-full">
+
+            <button
+              class="primary"
+              id="generateArticleButton"
+              type="button"
+              onclick="generateArticle()"
+            >
+              ✍ Generate Article
+            </button>
+
+          </div>
+
+        </div>
+
+        <div id="aiMessage" class="ai-message" aria-live="polite"></div>
+
+        <div id="aiResult" style="display:none"></div>
+
+      </div>
+
+      <!-- ARTICLES LIBRARY -->
+      <div class="card" id="articles" style="margin-top:25px">
+        <div class="section-heading">
+          <h2>Articles</h2>
+          <button class="theme-btn" type="button" onclick="loadArticles()">↻ Refresh</button>
+        </div>
+        <p class="ai-help">All newsroom articles saved in Supabase. Generated articles remain drafts until an editor reviews and publishes them.</p>
+        <div class="article-toolbar">
+          <input class="search" id="articleSearch" type="search" placeholder="Search articles..." oninput="renderArticles()">
+          <select id="articleLanguageFilter" onchange="renderArticles()">
+            <option value="">All languages</option><option value="English">English</option><option value="Tamil">Tamil</option>
+          </select>
+          <select id="articleStatusFilter" onchange="renderArticles()">
+            <option value="">All statuses</option><option value="draft">Draft</option><option value="approved">Approved</option><option value="published">Published</option>
+          </select>
+        </div>
+        <div id="articleList"><p class="loading">Articles will appear here.</p></div>
+      </div>
+
+    </div>
+
+    <!-- ARTICLE VIEW / EDIT MODAL -->
+    <div class="article-modal-backdrop" id="articleModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="articleModalHeading">
+      <div class="article-modal">
+        <div class="article-modal-header">
+          <h2 id="articleModalHeading">Article</h2>
+          <button class="theme-btn" type="button" onclick="closeArticleModal()">✕ Close</button>
+        </div>
+        <input type="hidden" id="editArticleId">
+        <div class="article-modal-grid">
+          <div><label for="editArticleTitle">Headline</label><input id="editArticleTitle" type="text"></div>
+          <div><label for="editArticleSlug">Slug</label><input id="editArticleSlug" type="text"></div>
+          <div><label for="editArticleLanguage">Language</label><select id="editArticleLanguage"><option>English</option><option>Tamil</option></select></div>
+          <div><label for="editArticleCategory">Category</label><input id="editArticleCategory" type="text"></div>
+          <div><label for="editArticleMetaTitle">SEO title</label><input id="editArticleMetaTitle" type="text"></div>
+          <div><label for="editArticleMetaDescription">Meta description</label><input id="editArticleMetaDescription" type="text"></div>
+        </div>
+        <label for="editArticleContent">Article content (HTML or text)</label>
+        <textarea id="editArticleContent"></textarea>
+        <p id="articleModalMessage" class="ai-message" aria-live="polite"></p>
+        <div class="article-modal-footer" id="articleModalFooter">
+          <button class="secondary-btn" type="button" onclick="closeArticleModal()">Cancel</button>
+          <button class="primary" type="button" id="saveArticleButton" onclick="saveArticleChanges()">Save changes</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   THEME
+========================================= */
+
+function toggleTheme() {
+
+  document.body.classList.toggle("dark");
+
+  localStorage.setItem(
+    "southpress-theme",
+    document.body.classList.contains("dark")
+      ? "dark"
+      : "light"
+  );
+
+}
+
+if (localStorage.getItem("southpress-theme") === "dark") {
+  document.body.classList.add("dark");
+}
+
+
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
+let allStories = [];
+let currentSession = null;
+let currentRole = null;
+
+
+/* =========================================
+   HTML SECURITY
+========================================= */
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+
+  })[char]);
+
+}
+
+
+function safeURL(value) {
+
+  try {
+
+    const url = new URL(value);
+
+    return ["http:", "https:"].includes(url.protocol)
+      ? url.href
+      : "#";
+
+  } catch {
+
+    return "#";
+
+  }
+
+}
+
+
+/* =========================================
+   LOAD NEWS
+========================================= */
+
+async function loadNews() {
+
+  const storyList = document.getElementById("storyList");
+
+  storyList.innerHTML =
+    '<p class="loading">Loading collected news...</p>';
+
+  try {
+
+    if (
+      !window.supabase ||
+      !window.SUPABASE_URL ||
+      !window.SUPABASE_KEY ||
+      !window.supabaseClient
+    ) {
+
+      throw new Error(
+        "Supabase configuration is missing. Check config.js."
+      );
+
+    }
+
+
+    const { data: stories, error } = await window.supabaseClient
+
+      .from("monitored_stories")
+
+      .select("*")
+
+      .order("published_at", { ascending:false })
+
+      .limit(200);
+
+
+    if (error) throw error;
+
+
+    allStories = stories || [];
+
+
+    document.getElementById("totalStories").textContent =
+      allStories.length;
+
+
+    document.getElementById("pendingStories").textContent =
+
+      allStories.filter(
+        story => story.verification_status === "pending"
+      ).length;
+
+
+    document.getElementById("verifiedStories").textContent =
+
+      allStories.filter(
+        story => story.verification_status === "verified"
+      ).length;
+
+
+    const { count, error: sourceError } = await window.supabaseClient
+
+      .from("news_sources")
+
+      .select("*", { count:"exact", head:true })
+
+      .eq("is_active", true);
+
+
+    if (sourceError) throw sourceError;
+
+
+    document.getElementById("activeSources").textContent =
+      count ?? 0;
+
+
+    filterStories();
+
+    loadVerifiedStories();
+
+
+  } catch(error) {
+
+    console.error("Newsroom error:", error);
+
+    storyList.innerHTML =
+
+      '<p class="error">Unable to load news: ' +
+      escapeHTML(error.message) +
+      '</p>';
+
+  }
+
+}
+
+
+/* =========================================
+   SEARCH AND FILTER
+========================================= */
+
+function filterStories() {
+
+  const search = document
+
+    .getElementById("search")
+
+    .value.toLowerCase();
+
+
+  const region =
+    document.getElementById("region").value;
+
+
+  const verification =
+    document.getElementById("verification").value;
+
+
+  const filtered = allStories.filter(story => {
+
+    const matchesSearch =
+
+      (story.title || "")
+        .toLowerCase()
+        .includes(search);
+
+
+    const matchesRegion =
+
+      !region || story.region === region;
+
+
+    const matchesVerification =
+
+      !verification ||
+      story.verification_status === verification;
+
+
+    return (
+      matchesSearch &&
+      matchesRegion &&
+      matchesVerification
+    );
+
+  });
+
+
+  const storyList = document.getElementById("storyList");
+
+
+  if (filtered.length === 0) {
+
+    storyList.innerHTML =
+
+      '<p class="loading">No matching news stories found.</p>';
+
+    return;
+
+  }
+
+
+  storyList.innerHTML = filtered.map(story => {
+
+    const date = story.published_at
+
+      ? new Date(story.published_at).toLocaleString()
+
+      : "Date unavailable";
+
+
+    const url = safeURL(story.source_url);
+
+
+    const status = story.verification_status || "pending";
+
+
+    return `
+
+      <div class="story">
+
+        <div>
+
+          <span class="badge">
+            ${escapeHTML(story.region || "National")}
+          </span>
+
+          <h3>
+            ${escapeHTML(story.title || "Untitled story")}
+          </h3>
+
+          <p>
+            ${escapeHTML(story.summary || "")}
+          </p>
+
+          <p>
+            ${escapeHTML(date)}
+          </p>
+
+          <div class="story-actions">
+
+            <a
+              class="source-btn"
+              href="${escapeHTML(url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Original Source ↗
+            </a>
+
+            ${
+              ["admin", "editor"].includes(currentRole)
+
+              ? `
+
+                <button
+                  class="verify-btn"
+                  onclick="setStoryStatus('${escapeHTML(story.id)}','verified')"
+                  ${status === "verified" ? "disabled" : ""}
+                >
+                  ✓ Verify
+                </button>
+
+                <button
+                  class="reject-btn"
+                  onclick="setStoryStatus('${escapeHTML(story.id)}','rejected')"
+                  ${status === "rejected" ? "disabled" : ""}
+                >
+                  ✕ Reject
+                </button>
+
+              `
+
+              : ""
+
+            }
+
+          </div>
+
+        </div>
+
+        <span class="status">
+          ${escapeHTML(status)}
+        </span>
+
+      </div>
+
+    `;
+
+  }).join("");
+
+}
+
+
+/* =========================================
+   EDITORIAL VERIFICATION
+========================================= */
+
+async function setStoryStatus(storyId, newStatus) {
+
+  if (!["verified", "rejected"].includes(newStatus)) {
+    return;
+  }
+
+
+  if (!["admin", "editor"].includes(currentRole)) {
+
+    alert(
+      "Only editors and admins can verify or reject stories."
+    );
+
+    return;
+
+  }
+
+
+  const action =
+    newStatus === "verified" ? "verify" : "reject";
+
+
+  if (
+    !confirm(
+      `Are you sure you want to ${action} this story?`
+    )
+  ) {
+    return;
+  }
+
+
+  try {
+
+    const { error } = await window.supabaseClient
+
+      .from("monitored_stories")
+
+      .update({
+        verification_status: newStatus
+      })
+
+      .eq("id", storyId);
+
+
+    if (error) throw error;
+
+
+    const story = allStories.find(
+      item => item.id === storyId
+    );
+
+
+    if (story) {
+      story.verification_status = newStatus;
+    }
+
+
+    filterStories();
+
+    loadVerifiedStories();
+
+
+    document.getElementById("pendingStories").textContent =
+
+      allStories.filter(
+        item => item.verification_status === "pending"
+      ).length;
+
+
+    document.getElementById("verifiedStories").textContent =
+
+      allStories.filter(
+        item => item.verification_status === "verified"
+      ).length;
+
+
+  } catch (error) {
+
+    console.error("Story verification error:", error);
+
+    alert(
+      "Could not update story status: " + error.message
+    );
+
+  }
+
+}
+
+
+/* =========================================
+   AI ARTICLE WRITER
+========================================= */
+
+async function loadVerifiedStories() {
+
+  const select = document.getElementById("aiStorySelect");
+
+  if (!select) return;
+
+  const verifiedStories = allStories.filter(
+    story => story.verification_status === "verified"
+  );
+
+  if (verifiedStories.length === 0) {
+
+    select.innerHTML =
+      '<option value="">No verified stories available</option>';
+
+    return;
+
+  }
+
+  select.innerHTML =
+    '<option value="">Select a verified story</option>' +
+
+    verifiedStories.map(story => `
+      <option value="${escapeHTML(story.id)}">
+        ${escapeHTML(story.title)}
+      </option>
+    `).join("");
+
+}
+
+
+async function generateArticle() {
+
+  const button = document.getElementById("generateArticleButton");
+  const message = document.getElementById("aiMessage");
+  const result = document.getElementById("aiResult");
+
+  const storyId = document.getElementById("aiStorySelect").value;
+  const language = document.getElementById("aiLanguage").value;
+
+  if (!["admin", "editor"].includes(currentRole)) {
+
+    message.className = "ai-message ai-error";
+    message.textContent =
+      "Only admins and editors can generate articles.";
+
+    return;
+
+  }
+
+  if (!storyId) {
+
+    message.className = "ai-message ai-error";
+    message.textContent =
+      "Please select a verified news story.";
+
+    return;
+
+  }
+
+  const selectedStory = allStories.find(
+    story => story.id === storyId
+  );
+
+  if (
+    !selectedStory ||
+    selectedStory.verification_status !== "verified"
+  ) {
+
+    message.className = "ai-message ai-error";
+    message.textContent =
+      "This story is not verified. Please select a verified story.";
+
+    return;
+
+  }
+
+  button.disabled = true;
+  button.textContent = "Generating article...";
+
+  message.className = "ai-message";
+  message.textContent =
+    "AI is preparing your article. This may take a little time.";
+
+  result.style.display = "none";
+  result.innerHTML = "";
+
+  try {
+
+    const { data: sessionData, error: sessionError } =
+      await window.supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const accessToken = sessionData.session?.access_token;
+
+    if (!accessToken) {
+      throw new Error("Your session has expired. Please sign in again.");
+    }
+
+    const response = await fetch(
+      "https://southpress360-news-monitor.artificialgamer567.workers.dev/api/article/generate",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + accessToken
+        },
+
+        body: JSON.stringify({
+          story_id: storyId,
+          language: language
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok) {
+      throw new Error(
+        data.error || "Article generation failed."
+      );
+    }
+
+    const article = data.article;
+
+    result.innerHTML = `
+
+      <div class="ai-result">
+
+        <h3>${escapeHTML(article.title)}</h3>
+
+        <div class="ai-meta">
+
+          <strong>SEO Title:</strong><br>
+          ${escapeHTML(article.meta_title || "")}
+
+          <br><br>
+
+          <strong>Meta Description:</strong><br>
+          ${escapeHTML(article.meta_description || "")}
+
+          <br><br>
+
+          <strong>Category:</strong>
+          ${escapeHTML(article.category || "News")}
+
+          <br><br>
+
+          <strong>Status:</strong>
+          Draft
+
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+
+        <div class="ai-result-content">
+          ${sanitizeArticleHTML(article.content)}
+        </div>
+
+        <p class="ai-success">
+          ✓ Article successfully saved as a draft in Supabase.
+        </p>
+
+      </div>
+
+    `;
+
+    result.style.display = "block";
+
+    message.className = "ai-message ai-success";
+    message.textContent =
+      "Article generated successfully! It has been saved as a draft.";
+
+  } catch (error) {
+
+    console.error("AI Article Writer error:", error);
+
+    message.className = "ai-message ai-error";
+    message.textContent =
+      error.message || "Unable to generate article.";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "✍ Generate Article";
+
+  }
+
+}
+
+
+/* =========================================
+   SANITIZE GENERATED ARTICLE HTML
+========================================= */
+
+function sanitizeArticleHTML(html) {
+
+  const allowedTags = [
+    "P", "H2", "H3", "H4",
+    "UL", "OL", "LI",
+    "STRONG", "B", "EM", "I",
+    "BR", "BLOCKQUOTE"
+  ];
+
+  const template = document.createElement("template");
+  template.innerHTML = String(html || "");
+
+  function cleanNode(node) {
+
+    [...node.childNodes].forEach(child => {
+
+      if (child.nodeType === Node.ELEMENT_NODE) {
+
+        if (!allowedTags.includes(child.tagName)) {
+
+          const text = document.createTextNode(
+            child.textContent || ""
+          );
+
+          child.replaceWith(text);
+
+        } else {
+
+          [...child.attributes].forEach(attribute => {
+            child.removeAttribute(attribute.name);
+          });
+
+          cleanNode(child);
+
+        }
+
+      } else if (child.nodeType !== Node.TEXT_NODE) {
+
+        child.remove();
+
+      }
+
+    });
+
+  }
+
+  cleanNode(template.content);
+
+  return template.innerHTML;
+
+}
+
+
+
+/* =========================================
+   ARTICLES LIBRARY
+========================================= */
+let newsroomArticles = [];
+
+async function loadArticles() {
+  const container = document.getElementById("articleList");
+  if (!container) return;
+  container.innerHTML = '<p class="loading">Loading articles...</p>';
+
+  try {
+    const { data, error } = await window.supabaseClient
+      .from("articles")
+      .select("id,title,slug,content,language,category,meta_title,meta_description,status,author_id,created_at,updated_at,wordpress_post_id")
+      .order("created_at", { ascending: false })
+      .limit(200);
+
+    if (error) throw error;
+    newsroomArticles = data || [];
+    renderArticles();
+  } catch (error) {
+    console.error("Articles loading error:", error);
+    container.innerHTML = '<p class="error">Unable to load articles: ' +
+      escapeHTML(error.message) + '</p>';
+  }
+}
+
+function renderArticles() {
+  const container = document.getElementById("articleList");
+  if (!container) return;
+
+  const query = (document.getElementById("articleSearch")?.value || "").toLowerCase().trim();
+  const language = document.getElementById("articleLanguageFilter")?.value || "";
+  const status = document.getElementById("articleStatusFilter")?.value || "";
+
+  const filtered = newsroomArticles.filter(article => {
+    const text = [article.title, article.category, article.meta_title].join(" ").toLowerCase();
+    return (!query || text.includes(query)) &&
+      (!language || article.language === language) &&
+      (!status || article.status === status);
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<p class="loading">' +
+      (newsroomArticles.length ? "No articles match your filters." : "No articles found yet. Generate an article from a verified story to get started.") +
+      '</p>';
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="article-table-wrap">
+      <table class="article-table">
+        <thead><tr><th>Article</th><th>Language</th><th>Category</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${filtered.map(article => {
+            const date = article.created_at ? new Date(article.created_at).toLocaleString() : "—";
+            return `<tr>
+              <td class="article-title-cell">${escapeHTML(article.title || "Untitled article")}</td>
+              <td>${escapeHTML(article.language || "—")}</td>
+              <td>${escapeHTML(article.category || "—")}</td>
+              <td><span class="article-status">${escapeHTML(article.status || "unknown")}</span></td>
+              <td>${escapeHTML(date)}</td>
+              <td><div class="article-actions">
+                <button class="secondary-btn" type="button" onclick="openArticleModal('${escapeHTML(article.id)}',false)">View</button>
+                ${["admin","editor"].includes(currentRole) ? `<button class="primary" type="button" onclick="openArticleModal('${escapeHTML(article.id)}',true)">Edit</button>` : ""}
+              </div></td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function openArticleModal(articleId, editable) {
+  const article = newsroomArticles.find(item => item.id === articleId);
+  if (!article) return;
+
+  document.getElementById("editArticleId").value = article.id;
+  document.getElementById("editArticleTitle").value = article.title || "";
+  document.getElementById("editArticleSlug").value = article.slug || "";
+  document.getElementById("editArticleLanguage").value = article.language || "English";
+  document.getElementById("editArticleCategory").value = article.category || "";
+  document.getElementById("editArticleMetaTitle").value = article.meta_title || "";
+  document.getElementById("editArticleMetaDescription").value = article.meta_description || "";
+  document.getElementById("editArticleContent").value = article.content || "";
+
+  const fields = ["editArticleTitle","editArticleSlug","editArticleLanguage","editArticleCategory","editArticleMetaTitle","editArticleMetaDescription","editArticleContent"];
+  fields.forEach(id => { document.getElementById(id).disabled = !editable; });
+
+  document.getElementById("articleModalHeading").textContent = editable ? "Edit Article" : "View Article";
+  document.getElementById("articleModalFooter").style.display = editable ? "flex" : "none";
+  document.getElementById("articleModalMessage").textContent = "";
+  document.getElementById("articleModalBackdrop").style.display = "flex";
+}
+
+function closeArticleModal() {
+  document.getElementById("articleModalBackdrop").style.display = "none";
+}
+
+async function saveArticleChanges() {
+  if (!["admin","editor"].includes(currentRole)) {
+    alert("Only admins and editors can edit articles.");
+    return;
+  }
+
+  const id = document.getElementById("editArticleId").value;
+  const button = document.getElementById("saveArticleButton");
+  const message = document.getElementById("articleModalMessage");
+  const updates = {
+    title: document.getElementById("editArticleTitle").value.trim(),
+    slug: document.getElementById("editArticleSlug").value.trim(),
+    language: document.getElementById("editArticleLanguage").value,
+    category: document.getElementById("editArticleCategory").value.trim(),
+    meta_title: document.getElementById("editArticleMetaTitle").value.trim(),
+    meta_description: document.getElementById("editArticleMetaDescription").value.trim(),
+    content: document.getElementById("editArticleContent").value,
+    updated_at: new Date().toISOString()
+  };
+
+  if (!updates.title) {
+    message.className = "ai-message ai-error";
+    message.textContent = "Please enter an article headline.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+  try {
+    const { data, error } = await window.supabaseClient
+      .from("articles")
+      .update(updates)
+      .eq("id", id)
+      .select()
+      .single();
+
+    if (error) throw error;
+    newsroomArticles = newsroomArticles.map(item => item.id === id ? data : item);
+    renderArticles();
+    message.className = "ai-message ai-success";
+    message.textContent = "Article changes saved successfully.";
+    button.textContent = "Saved";
+    setTimeout(closeArticleModal, 700);
+  } catch (error) {
+    console.error("Article save error:", error);
+    message.className = "ai-message ai-error";
+    message.textContent = "Could not save article: " + error.message;
+    button.disabled = false;
+    button.textContent = "Save changes";
+  }
+}
+
+/* Load the Articles page when its sidebar item is selected. */
+document.querySelectorAll('.nav[href="#articles"]').forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelectorAll(".nav").forEach(item => item.classList.remove("active"));
+    link.classList.add("active");
+    loadArticles();
+  });
+});
+
+
+/* =========================================
+   LOGIN SCREEN
+========================================= */
+
+function showLogin(message = "") {
+
+  document.getElementById("appLayout").style.display = "none";
+
+  document.getElementById("loginScreen").style.display = "flex";
+
+  document.getElementById("loginMessage").textContent = message;
+
+}
+
+
+/* =========================================
+   CHECK USER ROLE AND OPEN DASHBOARD
+========================================= */
+
+async function openNewsroom(session) {
+
+  if (!session?.user) {
+
+    showLogin();
+
+    return;
+
+  }
+
+
+  const { data: profile, error } = await window.supabaseClient
+
+    .from("profiles")
+
+    .select("full_name, role")
+
+    .eq("id", session.user.id)
+
+    .single();
+
+
+  if (
+    error ||
+    !profile ||
+    !["admin", "editor", "reporter"].includes(profile.role)
+  ) {
+
+    await window.supabaseClient.auth.signOut();
+
+
+    showLogin(
+      "Your account does not have newsroom access. Contact the administrator."
+    );
+
+
+    return;
+
+  }
+
+
+  currentSession = session;
+
+  currentRole = profile.role;
+
+
+  document.getElementById("loginScreen").style.display = "none";
+
+  document.getElementById("appLayout").style.display = "flex";
+
+
+  document.getElementById("userInfo").textContent =
+
+    (profile.full_name || session.user.email) +
+    " · " +
+    profile.role;
+
+
+  await loadNews();
+
+}
+
+
+/* =========================================
+   SIGN IN
+========================================= */
+
+document.getElementById("loginForm").addEventListener(
+
+  "submit",
+
+  async (event) => {
+
+    event.preventDefault();
+
+
+    const button =
+      document.getElementById("loginButton");
+
+
+    const message =
+      document.getElementById("loginMessage");
+
+
+    button.disabled = true;
+
+    button.textContent = "Signing in...";
+
+    message.textContent = "";
+
+
+    try {
+
+      const email =
+
+        document
+          .getElementById("loginEmail")
+          .value.trim();
+
+
+      const password =
+
+        document
+          .getElementById("loginPassword")
+          .value;
+
+
+      const { data, error } =
+
+        await window.supabaseClient.auth.signInWithPassword({
+
+          email,
+          password
+
+        });
+
+
+      if (error) throw error;
+
+
+      await openNewsroom(data.session);
+
+
+    } catch(error) {
+
+      message.textContent =
+        error.message || "Unable to sign in.";
+
+    } finally {
+
+      button.disabled = false;
+
+      button.textContent = "Sign in";
+
+    }
+
+  }
+
+);
+
+
+/* =========================================
+   SIGN OUT
+========================================= */
+
+document.getElementById("logoutButton").addEventListener(
+
+  "click",
+
+  async () => {
+
+    await window.supabaseClient.auth.signOut();
+
+
+    currentSession = null;
+
+    currentRole = null;
+
+
+    showLogin("You have signed out.");
+
+  }
+
+);
+
+
+/* =========================================
+   INITIALIZE NEWSROOM
+========================================= */
+
+async function initializeNewsroom() {
+
+  if (!window.supabaseClient) {
+
+    showLogin(
+      "Supabase configuration is missing. Check config.js."
+    );
+
+    return;
+
+  }
+
+
+  const { data, error } =
+
+    await window.supabaseClient.auth.getSession();
+
+
+  if (error) {
+
+    showLogin(
+      "Unable to check your session. Please sign in again."
+    );
+
+    return;
+
+  }
+
+
+  if (data.session) {
+
+    await openNewsroom(data.session);
+
+  } else {
+
+    showLogin();
+
+  }
+
+
+  window.supabaseClient.auth.onAuthStateChange(
+
+    (event, session) => {
+
+      if (event === "SIGNED_OUT" || !session) {
+
+        currentSession = null;
+
+        currentRole = null;
+
+        showLogin();
+
+      }
+
+    }
+
+  );
+
+}
+
+
+/* =========================================
+   START APPLICATION
+========================================= */
+
+initializeNewsroom();
+
+
+/* =========================================
+   AUTOMATIC NEWS REFRESH
+========================================= */
+
+setInterval(() => {
+
+  if (currentSession) {
+    loadNews();
+  }
+
+}, 60000);
+
+</script>
+
+</body>
+</html>
